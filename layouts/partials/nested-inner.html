@@ -6,6 +6,13 @@ other block as markdown, putting back the HTML in it that markdown omits.
 It renders markdown as a block, wrapping paragraphs in paragraph tags,
 unless Display is inline.
 
+Where Goldmark's unsafe is off, markdown leaves a placeholder for each
+piece of raw HTML in a block: each tag, processing instruction, declaration
+and CDATA section, not autolinks, such as <https://gohugo.io>, or escaped
+shortcode calls. nested-inner collects these pieces in order and puts each
+back in its placeholder. Hugo drops HTML comments without a placeholder, so
+they stay dropped.
+
 Hugo does not handle nested shortcodes well, especially where the Inner of
 the parent shortcode can hold markdown, shortcodes or both. Before it
 splits Inner, nested-inner collapses the whitespace inside HTML tags, so as
@@ -21,6 +28,9 @@ returns template.HTML
 {{ $opts := dict "display" (.Display | default "block") }}
 {{ $rawHTMLPlaceholder := "<!-- raw HTML omitted -->" }}
 
+{{/* An open tag, a closing tag, a comment, a processing instruction, a declaration or a CDATA section; it matches comments only so that the tags inside them are not taken for tags */}}
+{{ $rawHTMLPattern := `<[A-Za-z][A-Za-z0-9-]*(?:[\s/][^>]*)?>|</[A-Za-z][A-Za-z0-9-]*\s*>|<!--(?s:.*?)-->|<\?(?s:.*?)\?>|<![A-Za-z][^>]*>|<!\[CDATA\[(?s:.*?)\]\]>` }}
+
 {{/* Minify any HTML so that we don't incorrectly split it up */}}
 {{ $inner := .Inner }}
 {{ range findRE `<[^>]+>` $inner }}
@@ -31,7 +41,13 @@ returns template.HTML
 	{{ $line := trim . "\n\t" }}
 
 	{{ if not (strings.HasPrefix $line "<") }}
-		{{ $rawHTML := . | findRE "<[^>]+>" }}
+		{{/* Collect the raw HTML that markdown leaves a placeholder for: not autolinks, escaped shortcode calls or comments */}}
+		{{ $rawHTML := slice }}
+		{{ range findRE $rawHTMLPattern . }}
+			{{ if not (strings.HasPrefix . "<!--") }}
+				{{ $rawHTML = $rawHTML | append . }}
+			{{ end }}
+		{{ end }}
 
 		{{/*
 			Escape escaped shortcodes once again
