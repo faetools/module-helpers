@@ -1,0 +1,58 @@
+<!-- raw HTML omitted -->
+<h1>Reference</h1>
+<p>The partials, shortcodes and render hooks of <code>github.com/faetools/module-helpers</code>, as their contracts document them.</p>
+<h2>Partials</h2>
+<ul>
+<li><a href="#nested-inner">nested-inner</a> returns Inner, the inner content of a shortcode on Page, rendered: it splits Inner at blank lines, leaves as it is each block that starts with an HTML tag, assuming a shortcode rendered it, and renders each other block as markdown, putting back the HTML in it that markdown omits.</li>
+<li><a href="#type">type</a> returns the kind of the value it is given: dict for a map made by dict, the resource type, such as image, of a resource Hugo can transform, site for a site, page for a page, and for any other value its Go type as %T prints it, such as string.</li>
+</ul>
+<h3>nested-inner</h3>
+<p>nested-inner returns Inner, the inner content of a shortcode on Page,
+rendered: it splits Inner at blank lines, leaves as it is each block that
+starts with an HTML tag, assuming a shortcode rendered it, and renders each
+other block as markdown, putting back the HTML in it that markdown omits.
+It renders markdown as a block, wrapping paragraphs in paragraph tags,
+unless Display is inline.</p>
+<p>Where Goldmark's unsafe is off, markdown leaves a placeholder for each
+piece of raw HTML in a block: each tag, processing instruction, declaration
+and CDATA section, not autolinks, such as <a href="https://gohugo.io">https://gohugo.io</a>, or escaped
+shortcode calls. nested-inner collects these pieces in order and puts each
+back in its placeholder. Hugo drops HTML comments without a placeholder, so
+they stay dropped.</p>
+<p>Hugo does not handle nested shortcodes well, especially where the Inner of
+the parent shortcode can hold markdown, shortcodes or both. Before it
+splits Inner, nested-inner collapses the whitespace inside HTML tags, so as
+not to split them, and it shows as text the shortcode calls that were
+escaped in Inner, which Hugo unescapes.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Inner</code></td>
+<td><code>template.HTML</code></td>
+</tr>
+<tr>
+<td><code>Page</code></td>
+<td><code>page.Page</code></td>
+</tr>
+<tr>
+<td><code>Display</code></td>
+<td><code>string</code>, optional</td>
+</tr>
+</tbody>
+</table>
+<p>Returns <code>template.HTML</code>.</p>
+<p>Defined in <a href="../layouts/partials/nested-inner.html"><code>layouts/partials/nested-inner.html</code></a>.</p>
+<h3>type</h3>
+<p>type returns the kind of the value it is given: dict for a map made by
+dict, the resource type, such as image, of a resource Hugo can transform,
+site for a site, page for a page, and for any other value its Go type as
+%T prints it, such as string.</p>
+<p>Takes <code>any</code> as its dot.</p>
+<p>Returns <code>string</code>.</p>
+<p>Defined in <a href="../layouts/partials/type.html"><code>layouts/partials/type.html</code></a>.</p>
