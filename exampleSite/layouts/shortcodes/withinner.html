@@ -1,1 +1,7 @@
+{{- /*
+withinner renders Inner, as nested-inner renders it on the page, in a red
+div.
+
+inner template.HTML
+*/ -}}
 <div style="color: red">{{- partial "nested-inner" (dict "Inner" .Inner "Page" .Page) -}}</div>
