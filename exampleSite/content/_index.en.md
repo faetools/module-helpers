@@ -59,3 +59,9 @@ Some text with a shortcode.
 {{< myshortcode >}}
 
 {{< /withinner >}}
+
+---
+
+The types of a dict, a text resource, the site, this page and a string:
+
+{{< types >}}
