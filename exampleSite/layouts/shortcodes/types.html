@@ -1,0 +1,11 @@
+{{- /*
+types lists what the type partial returns for one value of each kind it
+tells apart, and for a string.
+*/ -}}
+<ul>
+	<li>{{ partial "type" (dict "a" 1) }}</li>
+	<li>{{ partial "type" (resources.FromString "hello.txt" "Hello!") }}</li>
+	<li>{{ partial "type" site }}</li>
+	<li>{{ partial "type" .Page }}</li>
+	<li>{{ partial "type" "a string" }}</li>
+</ul>
