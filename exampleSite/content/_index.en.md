@@ -62,6 +62,21 @@ Some text with a shortcode.
 
 ---
 
+{{< withinner >}}
+
+Code keeps its empty lines, and what looks like a tag in it:
+
+```
+if a < b {
+
+	return a > b
+}
+```
+
+{{< /withinner >}}
+
+---
+
 The types of a dict, a text resource, the site, this page and a string:
 
 {{< types >}}
