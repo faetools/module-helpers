@@ -5,17 +5,17 @@ The partials, shortcodes and render hooks of `github.com/faetools/module-helpers
 
 ## Partials
 
-- [nested-inner](#nested-inner) returns Inner, the inner content of a shortcode on Page, rendered: it splits Inner at blank lines, leaves as it is each block that starts with an HTML tag, assuming a shortcode rendered it, and renders each other block as markdown, putting back the HTML in it that markdown omits.
+- [nested-inner](#nested-inner) returns Inner, the inner content of a shortcode on Page, rendered: it splits Inner at blank lines, other than those in fenced code and pre elements, leaves as it is each block that starts with an HTML tag, assuming a shortcode rendered it, and renders each other block as markdown, putting back the HTML in it that markdown omits.
 - [type](#type) returns the kind of the value it is given: dict for a map made by dict, the resource type, such as image, of a resource Hugo can transform, site for a site, page for a page, and for any other value its Go type as %T prints it, such as string.
 
 ### nested-inner
 
 nested-inner returns Inner, the inner content of a shortcode on Page,
-rendered: it splits Inner at blank lines, leaves as it is each block that
-starts with an HTML tag, assuming a shortcode rendered it, and renders each
-other block as markdown, putting back the HTML in it that markdown omits.
-It renders markdown as a block, wrapping paragraphs in paragraph tags,
-unless Display is inline.
+rendered: it splits Inner at blank lines, other than those in fenced code
+and pre elements, leaves as it is each block that starts with an HTML tag,
+assuming a shortcode rendered it, and renders each other block as markdown,
+putting back the HTML in it that markdown omits. It renders markdown as a block,
+wrapping paragraphs in paragraph tags, unless Display is inline.
 
 Where Goldmark's unsafe is off, markdown leaves a placeholder for each
 piece of raw HTML in a block: each tag, processing instruction, declaration
