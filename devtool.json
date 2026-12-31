@@ -1,12 +1,12 @@
 {
 	"description": "Hugo module with the partials that other modules use to render nested shortcodes and tell values apart.",
 	"coverage": 100,
-	"devtoolVersion": "v0.0.0-20261229190914-d86fc817d2cb",
+	"devtoolVersion": "v0.0.0-20261231113559-a23c580c06ed",
 	"kind": "hugo",
 	"reviewed": "2026-12-30T18:05:12Z",
 	"tools": {
 		"gotmplfmt": "v0.5.0",
-		"hugo": "v0.173.2",
+		"hugo": "v0.174.0",
 		"sass": "v2.3.0",
 		"sass-migrator": "v2.7.0"
 	}
